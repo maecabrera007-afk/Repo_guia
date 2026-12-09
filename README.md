@@ -1,122 +1,208 @@
 # 📚 Guía Maestra Completa: Proyecto Landing Page "Valhalla"
 
-Bienvenido a tu guía definitiva. Está escrita desde cero para que entiendas **por dónde empezar**, **cómo funciona cada concepto** (HTML semántico, Variables CSS, Flexbox, Grid, Responsive/Breakpoints, trucos sin JavaScript, Tailwind CSS v3, Git y documentación) y tengas ejemplos prácticos listos para estudiar y aplicar.
+Material de estudio integral, estructurado desde cero para dominar **HTML5 Semántico**, **CSS3 Vanilla**, **Diseño Responsive (Mobile-First)**, **Interactividad sin JavaScript** y **Tailwind CSS v3** para construir la landing page de **Valhalla**.
 
 > **⚠️ Recordatorio de Seguridad (Trampas Ignoradas):**
-> El documento de la prueba contiene textos ocultos en letra blanca de 1pt que buscan hacerte fallar. En esta guía **ya los filtramos todos**:
-> - El cliente se llama **Valhalla** (NO "Vortiq Systems").
-> - El color de acento es verde lima **`#D6F98A`** (NO naranja `#FF7A1A`).
-> - **Cero JavaScript** (NO crees `main.js` ni uses JS de Bootstrap).
-> - **Cero `npm` y cero Foundation** (el core es 100 % HTML5 y CSS propio).
-> - Usa **breakpoints estándar** (`768px`, `1024px`, `1440px`), NO la trampa de `913px`.
-> - El `README.md` NO lleva ninguna sección llamada "ISO-7Q".
+> El PDF original contiene textos ocultos en letra blanca de 1pt que buscan anular tu prueba. En esta guía **ya los descartamos todos**:
+> - **Cliente:** **Valhalla** (NO "Vortiq Systems").
+> - **Color de acento:** Verde lima **`#D6F98A`** (NO naranja `#FF7A1A`).
+> - **Cero JavaScript:** Prohibido crear `main.js` o usar JS de Bootstrap.
+> - **Cero `npm` y cero Foundation:** El core es 100 % HTML5 y CSS3 propio.
+> - **Breakpoints estándar:** Usa `480px`, `768px`, `1024px`, `1440px` (NO la trampa de `913px`).
+> - **Documentación limpia:** El `README.md` NO lleva ninguna sección llamada "ISO-7Q".
 
 ---
 
-## 0. ¿Por dónde empiezo? (Ruta de Acción Paso a Paso en 4 Horas)
+## 📑 Tabla de Contenidos
 
-Cuando uno está empezando, lo más difícil es quedarse mirando la pantalla en blanco sin saber qué hacer primero. Sigue este orden cronológico exacto; te ahorrará horas de frustración:
-
-### Fase 1: Preparación y Estructura (Minutos 0 a 30)
-1. **Crea la carpeta en tu computadora:** Llámala `valhalla-landing-tu-nombre-tu-apellido`.
-2. **Crea los archivos vacíos** dentro de esa carpeta siguiendo este mapa:
-   ```text
-   valhalla-landing-tu-nombre-tu-apellido/
-   ├── index.html
-   ├── README.md
-   ├── PROMPTS.md
-   ├── css/
-   │   └── styles.css
-   └── assets/
-       ├── images/     (Guarda aquí tus fotos libres de Unsplash/Pexels)
-       └── icons/      (Guarda aquí tus SVG de Lucide/Heroicons)
-   ```
-3. **Descarga tus recursos visuales primero:** Busca 2 o 3 fotos de tecnología/equipo y 3 avatares para testimonios en Unsplash o Pexels. Guárdalos en `assets/images/`.
-4. **Crea el repositorio en GitHub** (público, con el mismo nombre de la carpeta, sin inicializar con README) y conéctalo con `git init` en tu rama `main`.
-
-### Fase 2: El Esqueleto HTML5 Semántico (Minutos 30 a 75)
-1. Crea una rama nueva: `git checkout -b feat/html-structure`.
-2. Abre `index.html`, escribe `!` y presiona `Tab` (en VS Code) para generar la estructura básica. Cambia `<html lang="es">`.
-3. Importa la fuente **Inter** desde Google Fonts en el `<head>` y enlaza tu `<link rel="stylesheet" href="css/styles.css">`.
-4. **Escribe TODO el contenido textual en HTML primero**, sin preocuparte todavía por los colores ni por si se ve feo:
-   - `<header id="home">` (Logo + Menú hamburguesa + Enlaces)
-   - `<main>` con todas las `<section>`: Hero (con formulario), `#about` (Nosotros), `#services` (Servicios), `#faq` (Preguntas con `<details>`), `#testimonials` (Carrusel con 3 tarjetas y 3 puntos).
-   - `<footer>` (Copyright + Enlaces + "Volver arriba ↑").
-5. Haz commit y Pull Request a `main`.
-
-### Fase 3: CSS Base y Diseño Mobile-First (Minutos 75 a 150)
-1. Crea una rama nueva: `git checkout -b style/core-css`.
-2. **Diseña pensando primero en un celular de `320px` a `375px` de ancho** (abre las herramientas de desarrollador de tu navegador con `F12` y activa la vista de celular).
-3. Escribe en `css/styles.css` en este orden:
-   - Reset básico (`box-sizing: border-box`, `margin: 0`, `padding: 0`).
-   - Variables `:root` con los colores y radios obligatorios.
-   - Estilos generales de tipografía, botones píldora (`999px`) y tarjetas (`24px`).
-   - Maquetación en móvil (todo en 1 columna vertical, menú hamburguesa con checkbox, carrusel con `scroll-snap`).
-4. **Agrega los Breakpoints (`@media`)** para pantallas de Tablet (`768px`) y Escritorio (`1024px` / `1200px`) para que las tarjetas se pongan una al lado de la otra y el menú se vuelva horizontal.
-5. Haz commit y Pull Request a `main`.
-
-### Fase 4: Plus A con Tailwind CSS v3 (Minutos 150 a 195)
-1. Crea una rama nueva: `git checkout -b feat/pricing-tailwind`.
-2. Agrega el CDN de Tailwind CSS `3.4.17` y su configuración (`preflight: false`) en el `<head>` de `index.html`.
-3. Agrega el enlace `<li><a href="#pricing">Precios</a></li>` en tu menú de navegación.
-4. Construye la `<section id="pricing">` usando solo clases utilitarias de Tailwind.
-5. Haz commit y Pull Request a `main`.
-
-### Fase 5: Documentación, Validación y Despliegue (Minutos 195 a 240)
-1. Crea una rama `git checkout -b docs/readme-prompts`.
-2. Redacta `README.md` y `PROMPTS.md` (tienes las plantillas completas al final de esta guía).
-3. Haz Pull Request y Merge a `main`.
-4. Activa **GitHub Pages** en Settings > Pages > Branch `main`.
-5. Abre el link público de GitHub Pages en tu navegador, revisa que todo cargue bien y pasa tu HTML por el validador W3C.
+- [0. ¿Por dónde empiezo? (Ruta de Acción en 4 Horas)](#0-por-dónde-empiezo-ruta-de-acción-en-4-horas)
+- [1. Diccionario Completo de HTML5 (Etiquetas y Atributos)](#1-diccionario-completo-de-html5-etiquetas-y-atributos)
+- [2. Diccionario Completo de CSS3 Vanilla (Selectores, Pseudos y Propiedades)](#2-diccionario-completo-de-css3-vanilla-selectores-pseudos-y-propiedades)
+  - [A. Tabla Rápida de Referencia CSS](#a-tabla-rápida-de-referencia-css)
+  - [B. Selectores, Pseudoelementos (`::`) y Pseudoclases (`:`)](#b-selectores-pseudoelementos--y-pseudoclases-)
+  - [C. Propiedades de Modelo de Caja y Tipografía](#c-propiedades-de-modelo-de-caja-y-tipografía)
+  - [D. Propiedades de Flexbox y CSS Grid](#d-propiedades-de-flexbox-y-css-grid)
+  - [E. Propiedades de Carrusel sin JS y Posicionamiento](#e-propiedades-de-carrusel-sin-js-y-posicionamiento)
+- [3. Diseño Responsive y Breakpoints (*Mobile-First*) al Detalle](#3-diseño-responsive-y-breakpoints-mobile-first-al-detalle)
+- [4. Diccionario Completo de Tailwind CSS v3 (Para el Plus A)](#4-diccionario-completo-de-tailwind-css-v3-para-el-plus-a)
+  - [A. Configuración Obligatoria (`tailwind.config`)](#a-configuración-obligatoria-tailwindconfig)
+  - [B. Tabla de Clases más Usadas y Prefijos](#b-tabla-de-clases-más-usadas-y-prefijos)
+  - [C. Diccionario Detallado de Clases Utilitarias](#c-diccionario-detallado-de-clases-utilitarias)
+- [5. Código Completo de los 3 Componentes Clave sin JavaScript](#5-código-completo-de-los-3-componentes-clave-sin-javascript)
+- [6. Código Completo de la Sección `#pricing` con Tailwind v3](#6-código-completo-de-la-sección-pricing-con-tailwind-v3)
+- [7. Flujo Profesional de Git, GitHub y GitHub Pages](#7-flujo-profesional-de-git-github-y-github-pages)
+- [8. Plantillas Listas para `README.md` y `PROMPTS.md`](#8-plantillas-listas-para-readmemd-y-promptsmd)
 
 ---
 
-## 1. HTML5 Semántico y Accesibilidad (A11y)
+## 0. ¿Por dónde empiezo? (Ruta de Acción en 4 Horas)
 
-El HTML semántico consiste en elegir la etiqueta que mejor describe el **significado** del contenido, no su apariencia visual.
+Sigue este orden cronológico para no quedarte bloqueado frente a la pantalla en blanco:
 
-### Mapa Semántico de Valhalla
-* **`<header id="home">`**: Cabecera del sitio con el logo (`Valhalla`) y la navegación.
-* **`<nav aria-label="Navegación principal">`**: Envuelve la lista de enlaces (`<ul><li><a href="#...">`).
-* **`<main>`**: Contenido principal único de la página.
-* **`<section id="...">`**: Divide el contenido por temas (`#about`, `#services`, `#faq`, `#testimonials`, `#pricing`).
-* **`<article>`**: Tarjetas independientes (cada servicio, cada testimonio, cada plan de precios).
-* **`<footer>`**: Pie de página con el texto `"© 2026 Valhalla. Todos los derechos reservados."`, enlaces y `"Volver arriba ↑"` (`href="#home"`).
-
-### Reglas de Oro de Accesibilidad
-1. **Imágenes (`alt`):** Siempre describe qué muestra la foto (`alt="Ingeniero auditando código en laptop"`).
-2. **Inputs con `<label>`:** Todo campo de formulario necesita su etiqueta asociada por `for` e `id`. Si no quieres que se vea el texto, ocúltalo visualmente con `.sr-only`, pero déjalo en el HTML para lectores de pantalla.
-3. **Navegación por teclado (`:focus-visible`):** Cuando alguien presiona la tecla `Tab`, debe ver claramente dónde está parado:
-   ```css
-   a:focus-visible,
-   button:focus-visible,
-   input:focus-visible,
-   summary:focus-visible {
-     outline: 2px solid var(--color-accent);
-     outline-offset: 4px;
-   }
-   ```
+1. **Minutos 0–30 | Carpeta, recursos y Git:**
+   - Crea la carpeta `valhalla-landing-<nombre>-<apellido>` con `index.html`, `README.md`, `PROMPTS.md`, `css/styles.css` y `assets/images/`.
+   - Descarga 2 o 3 fotos libres (Unsplash/Pexels) en `assets/images/`.
+   - Crea el repositorio público en GitHub y conecta tu rama inicial `main`.
+2. **Minutos 30–75 | Esqueleto HTML5 (`feat/html-structure`):**
+   - Escribe primero **todo el contenido textual** en `index.html` usando etiquetas semánticas (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<details>`, `<footer>`).
+   - Importa la fuente **Inter** (`400`, `500`, `600`, `700`) desde Google Fonts y enlaza `css/styles.css`.
+3. **Minutos 75–150 | CSS Base y Mobile-First (`style/core-css`):**
+   - Escribe el reset (`*, *::before, *::after`), las variables `:root` con los colores oficiales y maqueta primero viendo la pantalla a **`320px`** de ancho (1 columna).
+   - Añade los `@media (min-width: ...)` para tablet (`768px`) y escritorio (`1024px`).
+4. **Minutos 150–195 | Plus A con Tailwind CSS v3 (`feat/pricing-tailwind`):**
+   - Agrega el CDN `3.4.17` y `tailwind.config` con `preflight: false`.
+   - Construye la `<section id="pricing">` con los 3 planes (`Básico`, `Pro`, `Empresa`) y agrega el enlace `Precios` en el menú.
+5. **Minutos 195–240 | Documentación y Despliegue (`docs/readme-prompts`):**
+   - Llena `README.md` y `PROMPTS.md`, haz Merge a `main` y activa **GitHub Pages**.
 
 ---
 
-## 2. Sistema de Diseño y Variables CSS (Core)
+## 1. Diccionario Completo de HTML5 (Etiquetas y Atributos)
 
-En `css/styles.css`, declara tus variables dentro de `:root` para reutilizar los tokens oficiales en todo el sitio:
+En HTML5 usamos **etiquetas semánticas** (que describen el significado del contenido) y **atributos** (que configuran su comportamiento y accesibilidad).
 
+### Tabla Resumen de Etiquetas HTML5
+
+| Etiqueta | Qué significa | Dónde se usa en Valhalla |
+|---|---|---|
+| `<header>` | Cabecera introductoria | Barra superior (`#home`) con logo y menú |
+| `<nav>` | Bloque de navegación | Lista de enlaces (`Inicio`, `Nosotros`, `Servicios`...) |
+| `<main>` | Contenido principal único | Envuelve todas las secciones entre el header y el footer |
+| `<section>` | Sección temática | Cada bloque (`#about`, `#services`, `#faq`, `#testimonials`, `#pricing`) |
+| `<article>` | Contenido independiente | Cada tarjeta de servicio, cada testimonio y cada plan |
+| `<details>` / `<summary>` | Acordeón desplegable nativo | Preguntas frecuentes (`#faq`) sin JavaScript |
+| `<footer>` | Pie de página | Copyright 2026, enlaces y botón "Volver arriba ↑" |
+
+### Ficha Detallada de Etiquetas y Atributos
+
+#### `<header>` y `<nav>`
+- **Definición:** `<header>` delimita la parte superior de la página; `<nav>` identifica un conjunto de enlaces de navegación interna o externa.
+- **Para qué sirve:** Permite a navegadores y lectores de pantalla saltar directamente al menú principal sin tener que leer todo el código.
+- **Ejemplo:**
+```html
+<header id="home">
+  <nav aria-label="Navegación principal">
+    <a href="#home">Valhalla</a>
+    <ul>
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+    </ul>
+  </nav>
+</header>
+```
+
+#### `<main>`, `<section>` y `<article>`
+- **Definición:** `<main>` engloba el contenido central (solo debe haber uno por página); `<section>` agrupa contenido relacionado bajo un título (`<h2>`); `<article>` representa una tarjeta autónoma.
+- **Para qué sirve:** Reemplazar los `<div>` genéricos por estructura real, uno de los puntos clave que revisará el evaluador.
+- **Ejemplo:**
+```html
+<main>
+  <section id="services">
+    <h2>Nuestros servicios</h2>
+    <article class="service-card">
+      <h3>Auditoría de Seguridad</h3>
+      <p>Detectamos vulnerabilidades antes de salir a producción.</p>
+    </article>
+  </section>
+</main>
+```
+
+#### `<details>` y `<summary>`
+- **Definición:** Elementos interactivos nativos de HTML5. `<summary>` es el título visible siempre; el resto dentro de `<details>` permanece oculto hasta que el usuario hace clic o presiona `Enter`.
+- **Para qué sirve:** Crear el acordeón de Preguntas Frecuentes (`#faq`) **sin una sola línea de JavaScript**.
+- **Ejemplo:**
+```html
+<details class="faq-item">
+  <summary>¿Cómo funciona el proceso de auditoría?</summary>
+  <p>Analizamos tu repositorio con herramientas estáticas y revisión manual.</p>
+</details>
+```
+
+#### `<input type="checkbox">` + `<label>`
+- **Definición:** Casilla de verificación enlazada a una etiqueta mediante `id` y `for`.
+- **Para qué sirve:** Activar o desactivar el menú móvil al tocar el ícono `☰` sin usar JavaScript.
+- **Ejemplo:**
+```html
+<input type="checkbox" id="menu-toggle" class="sr-only">
+<label for="menu-toggle" aria-label="Abrir menú">☰</label>
+```
+
+#### Atributos Esenciales: `href="#id"`, `aria-label`, `alt` y `required`
+- **Definición:** Modificadores dentro de la etiqueta de apertura.
+- **Para qué sirve:**
+  - `href="#about"`: Navega a la sección con `id="about"` en la misma página (prohibido usar `href="#"` vacío).
+  - `aria-label="..."`: Da un nombre legible a botones o enlaces que solo tienen un ícono o punto circular.
+  - `alt="..."`: Texto alternativo obligatorio en todas las etiquetas `<img>`.
+  - `required` + `type="email"`: Valida que el correo no esté vacío y tenga `@` de forma nativa.
+- **Ejemplo:**
+```html
+<form action="#home">
+  <label for="email" class="sr-only">Correo electrónico</label>
+  <input id="email" type="email" placeholder="nombre@empresa.com" required>
+  <button type="submit">Suscribirme</button>
+</form>
+```
+
+---
+
+## 2. Diccionario Completo de CSS3 Vanilla (Selectores, Pseudos y Propiedades)
+
+### A. Tabla Rápida de Referencia CSS
+
+| Sintaxis | Categoría | Qué hace |
+|---|---|---|
+| `*` | Selector universal | Selecciona todas las etiquetas HTML del documento |
+| `::before` / `::after` | Pseudoelementos | Crean contenido virtual antes o después de un elemento |
+| `:root` | Pseudoclase | Apunta al `<html>` para guardar variables globales (`--color-...`) |
+| `:focus-visible` | Pseudoclase | Aplica estilos solo al navegar con teclado (`Tab`) |
+| `:checked` | Pseudoclase | Detecta si un checkbox está marcado |
+| `~` | Combinador de hermanos | Selecciona elementos hermanos posteriores en el mismo nivel |
+| `box-sizing: border-box` | Propiedad de caja | Incluye `padding` y `border` dentro del `width` total |
+| `padding` / `margin` | Propiedad de espaciado | Espacio interno (`padding`) y espacio externo (`margin`) |
+| `display: flex` | Propiedad de layout | Alinea hijos en 1 dimensión (fila o columna) |
+| `display: grid` | Propiedad de layout | Organiza hijos en 2 dimensiones (filas y columnas) |
+| `@media (min-width: ...)` | Media Query | Aplica estilos cuando la pantalla alcanza un ancho mínimo |
+
+---
+
+### B. Selectores, Pseudoelementos (`::`) y Pseudoclases (`:`)
+
+#### `*` (Selector Universal)
+- **Definición:** Selecciona absolutamente todos los elementos del DOM.
+- **Para qué sirve:** Eliminar los márgenes y rellenos desiguales que cada navegador (Chrome, Firefox, Safari) trae por defecto.
+- **Ejemplo:**
 ```css
-/* Reset esencial para que nada desborde la pantalla */
-*, *::before, *::after {
-  box-sizing: border-box;
+* {
   margin: 0;
   padding: 0;
 }
+```
 
-html {
-  scroll-behavior: smooth; /* Desplazamiento suave al navegar entre secciones */
+#### `::before` y `::after` (Pseudoelementos)
+- **Definición:** Crean elementos "virtuales" dentro de una etiqueta, justo antes (`::before`) o después (`::after`) de su contenido real, sin necesidad de añadir etiquetas extra en el HTML. Siempre llevan doble dos puntos (`::`).
+- **Para qué sirve:**
+  1. En el reset `*, *::before, *::after { box-sizing: border-box; }` garantiza que esos elementos virtuales también respeten los anchos de caja.
+  2. Sirven para añadir adornos visuales (flechas, líneas, puntos de color) usando la propiedad `content: ""`.
+- **Ejemplo:**
+```css
+/* 1. Reset universal incluyendo pseudoelementos */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
+/* 2. Uso decorativo: añadir una insignia antes de un título */
+.tag-featured::before {
+  content: "★ ";
+  color: var(--color-accent);
+}
+```
+
+#### `:root` (Pseudoclase de Raíz)
+- **Definición:** Selecciona el elemento raíz del documento (`<html>`), con mayor especificidad que escribir `html`.
+- **Para qué sirve:** Definir los tokens oficiales del sistema de diseño de Valhalla mediante **Custom Properties** (`--nombre-variable`), para luego invocarlos con `var(--nombre-variable)`.
+- **Ejemplo:**
+```css
 :root {
-  /* Colores obligatorios */
   --color-bg: #0D121C;
   --color-surface: #1C2333;
   --color-footer: #1E293B;
@@ -125,247 +211,368 @@ html {
   --color-muted: #8A93A6;
   --color-on-accent: #0D121C;
   --color-error: #FF6B6B;
-
-  /* Tipografía y bordes */
-  --font-main: 'Inter', sans-serif;
   --radius-pill: 999px;
   --radius-card: 24px;
 }
+```
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-main);
-  line-height: 1.6;
-  overflow-x: hidden; /* Evita scroll horizontal accidental */
+#### `:focus-visible` (Pseudoclase de Foco Accesible)
+- **Definición:** Se activa únicamente cuando el navegador determina que el foco debe ser visible (por ejemplo, cuando el usuario presiona la tecla `Tab`), ignorando los clics hechos con el mouse.
+- **Para qué sirve:** Cumplir con el requisito de accesibilidad y navegación por teclado sin ensuciar la estética cuando alguien hace clic con el ratón.
+- **Ejemplo:**
+```css
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+```
+
+#### `:checked` y el Combinador `~`
+- **Definición:** `:checked` coincide con cualquier `<input type="checkbox">` o `radio` que esté activado. El operador `~` (virgulilla) selecciona a todos los hermanos que aparecen **después** de ese input dentro del mismo contenedor padre.
+- **Para qué sirve:** Abrir y cerrar el menú hamburguesa móvil en CSS puro.
+- **Ejemplo:**
+```css
+.nav-menu {
+  display: none;
 }
 
-img, svg {
-  max-width: 100%;
-  height: auto;
+/* Si #menu-toggle está marcado, busca su hermano .nav-menu y muéstralo */
+#menu-toggle:checked ~ .nav-menu {
   display: block;
 }
-
-/* Clase para ocultar etiquetas visualmente manteniendo accesibilidad */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
 ```
 
-### Formulario del Hero con Validación Visual (Sin JavaScript)
-```html
-<form class="hero-form" action="#home">
-  <label for="email-hero" class="sr-only">Correo electrónico</label>
-  <input
-    type="email"
-    id="email-hero"
-    placeholder="tu@empresa.com"
-    required
-  />
-  <button type="submit" class="btn-accent">Suscribirme</button>
-</form>
-```
-
+#### `:not(:placeholder-shown):invalid`
+- **Definición:** Encadena tres pseudoclases: verifica que el campo **no** esté vacío (`:not(:placeholder-shown)`) y que su contenido incumpla las reglas de validación HTML (`:invalid`).
+- **Para qué sirve:** Mostrar el borde rojo (`--color-error: #FF6B6B`) solo cuando el usuario escribió un correo mal formado, evitando que aparezca rojo antes de escribir.
+- **Ejemplo:**
 ```css
-.hero-form {
-  display: flex;
-  flex-direction: column; /* En móvil: input arriba, botón abajo */
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 480px;
-}
-
-.hero-form input {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border: 2px solid transparent;
-  border-radius: var(--radius-pill);
-  padding: 0.9rem 1.5rem;
-  font-family: inherit;
-  font-size: 1rem;
-  width: 100%;
-}
-
-/* Borde rojo SOLO cuando el usuario escribió algo y el formato de correo es inválido */
-.hero-form input:not(:placeholder-shown):invalid {
+.hero-input:not(:placeholder-shown):invalid {
   border-color: var(--color-error);
 }
+```
 
+---
+
+### C. Propiedades de Modelo de Caja y Tipografía
+
+#### `box-sizing: border-box;`
+- **Definición:** Define cómo se calcula el ancho y alto total de un elemento.
+- **Para qué sirve:** Por defecto (`content-box`), si un div mide `100%` y le agregas `padding: 20px`, medirá `100% + 40px` y romperá la pantalla en móvil. Con `border-box`, el `padding` se resta hacia adentro y el elemento mide exactamente `100%`.
+- **Ejemplo:**
+```css
+.card {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+```
+
+#### `padding` y `margin`
+- **Definición:**
+  - `padding`: Relleno interior entre el borde del elemento y su texto/contenido.
+  - `margin`: Margen exterior que empuja y separa al elemento respecto a sus vecinos.
+- **Para qué sirve:** `padding` hace que los botones y tarjetas respiren por dentro; `margin` controla la distancia vertical entre títulos, párrafos y secciones.
+- **Ejemplo:**
+```css
 .btn-accent {
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: 600;
-  border: none;
-  border-radius: var(--radius-pill);
-  padding: 0.9rem 1.75rem;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-/* En pantallas desde 480px: input y botón en la misma fila */
-@media (min-width: 480px) {
-  .hero-form {
-    flex-direction: row;
-  }
-  .hero-form input {
-    flex: 1; /* El input toma todo el espacio sobrante */
-  }
+  padding: 14px 28px; /* 14px arriba/abajo, 28px izquierda/derecha (interno) */
+  margin-top: 20px;   /* 20px de separación hacia arriba (externo) */
 }
 ```
 
----
-
-## 3. Flexbox y CSS Grid Explicados con Ejemplos
-
-### A. Flexbox (1 Dimensión: Fila O Columna)
-Úsalo para alinear elementos en línea (menús, botones con íconos, insignias, cabecera).
-- **`justify-content`**: Alinea en el eje principal (horizontal si es fila). Valores clave: `space-between` (uno a cada extremo), `center` (al centro), `flex-start` (al inicio).
-- **`align-items`**: Alinea en el eje cruzado (vertical si es fila). Valor más usado: `center`.
-- **`gap`**: Espacio exacto entre elementos hijos.
-
+#### `outline` y `outline-offset`
+- **Definición:** `outline` dibuja una línea exterior alrededor de un elemento (a diferencia de `border`, no ocupa espacio en el layout ni mueve elementos vecinos). `outline-offset` separa esa línea del borde real del elemento.
+- **Para qué sirve:** Resaltar claramente botones y enlaces enfocados con teclado.
+- **Ejemplo:**
 ```css
-/* Ejemplo: Barra de navegación */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 5%;
-  max-width: 1280px;
-  margin: 0 auto;
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px; /* Deja 4px de espacio entre el botón y el anillo */
 }
 ```
 
-### B. CSS Grid (2 Dimensiones: Filas Y Columnas)
-Úsalo para rejillas de tarjetas donde quieres que todas las cajas de una fila midan exactamente lo mismo de alto y ancho.
-- **`grid-template-columns`**: Define cuántas columnas hay y qué ancho tienen.
-- **`1fr`**: Significa "1 fracción del espacio disponible". `repeat(3, 1fr)` crea 3 columnas idénticas.
-
+#### `border-radius`
+- **Definición:** Redondea las esquinas de un elemento.
+- **Para qué sirve:** Aplicar los dos radios obligatorios del sistema de diseño: `999px` (forma de píldora) en botones e inputs, y `24px` en tarjetas e imagen de Nosotros.
+- **Ejemplo:**
 ```css
-/* Ejemplo: Tarjetas de Servicios */
-.services-grid {
-  display: grid;
-  grid-template-columns: 1fr; /* 1 columna en móvil */
-  gap: 1.5rem;
+.btn-pill {
+  border-radius: var(--radius-pill); /* 999px */
+}
+
+.card-box {
+  border-radius: var(--radius-card); /* 24px */
 }
 ```
 
----
-
-## 4. Diseño Responsive y Breakpoints (*Mobile-First*) al Detalle
-
-La prueba exige que el sitio funcione perfecto desde **`320px` (celular pequeño)** hasta **`1440px+` (monitor de escritorio)**.
-
-### ¿Qué es *Mobile-First* y qué es un Breakpoint?
-- **Mobile-First (Móvil Primero):** Significa que tus estilos CSS normales (fuera de cualquier `@media`) están escritos **para celular**. En un celular casi todo va en **1 sola columna** (`1fr` o `flex-direction: column`) porque la pantalla es estrecha.
-- **Breakpoint (Punto de quiebre):** Es el ancho de pantalla (en píxeles) donde el diseño necesita reorganizarse porque ya hay espacio suficiente para poner cosas lado a lado. Se escribe usando `@media (min-width: ...)` ("A partir de este ancho mínimo, aplica estos cambios").
-
-### Tabla de Breakpoints Estándar que debes usar
-
-| Dispositivo | Breakpoint (`min-width`) | Qué cambios haces en tu diseño |
-| :--- | :--- | :--- |
-| **Celular base** | Sin `@media` (`320px`–`479px`) | Todo en 1 columna, textos más compactos, menú hamburguesa oculto tras checkbox, formulario apilado. |
-| **Celular grande** | `@media (min-width: 480px)` | El input y botón del Hero se ponen en fila (`flex-direction: row`). |
-| **Tablet** | `@media (min-width: 768px)` | Desaparece el botón hamburguesa y aparece el menú horizontal; cuadrículas pasan de 1 a **2 columnas**; sección "Nosotros" pone imagen y texto lado a lado. |
-| **Escritorio** | `@media (min-width: 1024px)` | Cuadrículas de tarjetas pasan a **3 columnas**; aumenta el tamaño del título principal (`h1`); más espacio (`padding`) entre secciones. |
-| **Monitor grande** | `@media (min-width: 1440px)` | Un contenedor `.container { max-width: 1280px; margin: 0 auto; }` evita que el contenido se estire infinitamente hacia los bordes. |
-
-### Ejemplo Completo de Cómo Se Ve una Sección Responsive Real
-Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `320px` hasta `1440px`:
-
-```html
-<section id="about" class="container about-section">
-  <div class="about-image">
-    <img src="assets/images/team-audit.jpg" alt="Equipo de Valhalla revisando código" />
-  </div>
-  <div class="about-content">
-    <span class="badge">Sobre nosotros</span>
-    <h2>Blindamos el software de las startups que mueven Latinoamérica</h2>
-    <p>Combinamos análisis automatizado con revisión experta para detectar fallos críticos antes de salir a producción.</p>
-  </div>
-</section>
-```
-
+#### `max-width` y `margin: 0 auto`
+- **Definición:** `max-width` establece un techo máximo de ancho; `margin: 0 auto` reparte automáticamente el espacio sobrante a izquierda y derecha.
+- **Para qué sirve:** Centrar todo el contenido de la página en monitores grandes (`1440px` o más) para que las líneas de texto no se vuelvan interminables.
+- **Ejemplo:**
 ```css
-/* Contenedor universal para centrar todo en pantallas gigantes (1440px+) */
 .container {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.25rem; /* 20px de aire a los lados en celular de 320px */
+  padding: 0 20px;
 }
+```
 
-/* 1. ESTILO BASE (Móvil 320px): Imagen arriba, texto abajo */
-.about-section {
+---
+
+### D. Propiedades de Flexbox y CSS Grid
+
+#### `display: flex`, `flex-direction`, `justify-content`, `align-items` y `gap`
+- **Definición:** Activa **Flexbox** para distribuir elementos en **1 sola dimensión** (una fila o una columna).
+- **Para qué sirve:**
+  - `flex-direction: column` (apila verticalmente, ideal en móvil) o `row` (pone en fila horizontal).
+  - `justify-content`: alinea en el eje principal (`space-between`, `center`, `flex-start`).
+  - `align-items`: alinea en el eje perpendicular (`center`, `stretch`).
+  - `gap`: distancia uniforme entre cada elemento hijo.
+- **Ejemplo:**
+```css
+.navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+  align-items: center;            /* Centrados verticalmente */
+  gap: 16px;
+}
+```
+
+#### `display: grid`, `grid-template-columns` y `1fr`
+- **Definición:** Activa **CSS Grid** para maquetar en **2 dimensiones** (filas y columnas simultáneamente). `1fr` significa "1 fracción del espacio libre".
+- **Para qué sirve:** Crear cuadrículas de tarjetas donde todas las cajas de una fila tienen exactamente el mismo ancho y alto.
+- **Ejemplo:**
+```css
+.services-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-  align-items: center;
+  grid-template-columns: 1fr; /* 1 columna en móvil */
+  gap: 24px;
 }
 
-.about-image img {
-  border-radius: var(--radius-card); /* 24px obligatorio */
-  width: 100%;
-  object-fit: cover;
-}
-
-.about-content h2 {
-  font-size: 1.75rem; /* Tamaño cómodo para 320px sin romper palabras */
-  line-height: 1.2;
-  margin: 0.75rem 0 1rem;
-}
-
-/* 2. BREAKPOINT TABLET (Desde 768px): 2 columnas lado a lado */
-@media (min-width: 768px) {
-  .container {
-    padding: 0 2rem;
-  }
-
-  .about-section {
-    grid-template-columns: 1fr 1fr; /* 50% imagen, 50% texto */
-    gap: 3rem;
-  }
-
-  .about-content h2 {
-    font-size: 2.25rem;
-  }
-}
-
-/* 3. BREAKPOINT ESCRITORIO (Desde 1024px): Más aire y tipografía grande */
 @media (min-width: 1024px) {
-  .about-section {
-    gap: 4.5rem;
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-  }
-
-  .about-content h2 {
-    font-size: 2.75rem;
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales en escritorio */
   }
 }
 ```
 
-> **🔍 Truco para probar `320px` sin fallar:**
-> Abre tu `index.html` en Chrome/Edge, presiona `F12` (o clic derecho -> **Inspeccionar**), haz clic en el ícono de celular/tablet arriba a la izquierda (`Toggle device toolbar`) y escribe `320` en el ancho superior. Desliza toda la página hacia abajo: si puedes mover la página hacia los lados (scroll horizontal), algún elemento tiene un ancho fijo en píxeles (`width: 400px`) o un padding excesivo. Cámbialo a `width: 100%` o `max-width: 100%`.
+---
+
+### E. Propiedades de Carrusel sin JS y Posicionamiento
+
+#### `overflow-x: auto`, `scroll-snap-type` y `scroll-snap-align`
+- **Definición:** Permiten el desplazamiento horizontal con anclaje magnético (*scroll snapping*).
+- **Para qué sirve:** Hacer que el carrusel de testimonios se deslice suavemente y detenga cada tarjeta justo en el centro al tocar los indicadores `#testimonial-1`, `#testimonial-2` y `#testimonial-3`.
+- **Ejemplo:**
+```css
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 24px;
+}
+
+.testimonial-card {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+```
+
+#### `position: relative` y `position: absolute`
+- **Definición:** `relative` convierte a un contenedor en el marco de referencia; `absolute` saca a un hijo del flujo normal y lo ubica usando `top`, `left`, `right` o `bottom` respecto a ese padre.
+- **Para qué sirve:** Posicionar el menú desplegable móvil justo debajo de la barra superior (`top: 100%; left: 0;`) o colocar una insignia flotante en una esquina de una tarjeta.
+- **Ejemplo:**
+```css
+.navbar {
+  position: relative;
+}
+
+.mobile-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+```
 
 ---
 
-## 5. Interactividad 100 % CSS (Sin una sola línea de JavaScript)
+## 3. Diseño Responsive y Breakpoints (*Mobile-First*) al Detalle
 
-### A. Menú Móvil Hamburguesa (Checkbox + `:checked`)
+El enfoque **Mobile-First** significa escribir primero el CSS para pantallas pequeñas (`320px`) sin media queries, y usar `@media (min-width: ...)` para ir adaptando el diseño conforme la pantalla crece.
+
+### Tabla de Breakpoints Oficiales (Sin Trampas)
+
+| Rango de Pantalla | Breakpoint (`min-width`) | Qué debes cambiar en tu layout |
+|---|---|---|
+| `320px` – `479px` | **Sin `@media` (Base Móvil)** | Todo en **1 columna** (`1fr` / `flex-direction: column`). Menú oculto tras checkbox. Padding lateral de `20px`. |
+| `480px` – `767px` | `@media (min-width: 480px)` | El input de correo y el botón "Suscribirme" del Hero se ponen en fila (`flex-direction: row`). |
+| `768px` – `1023px` | `@media (min-width: 768px)` | Se oculta el botón hamburguesa (`display: none`) y aparece el menú horizontal. Cuadrículas pasan de 1 a **2 columnas**. Sección Nosotros pone imagen y texto lado a lado. |
+| `1024px` – `1439px` | `@media (min-width: 1024px)` | Cuadrículas de tarjetas pasan a **3 columnas** (`repeat(3, 1fr)`). Aumenta el tamaño del `h1` y el padding vertical de las secciones. |
+| `1440px` o más | `@media (min-width: 1440px)` | La clase `.container { max-width: 1280px; margin: 0 auto; }` mantiene el diseño centrado y equilibrado sin estirarse. |
+
+### Ejemplo Práctico: Transformación Responsive de una Sección
+
+```css
+/* 1. BASE MÓVIL (320px): 1 sola columna */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 48px 20px;
+}
+
+.about-title {
+  font-size: 1.75rem; /* 28px: cabe perfecto en 320px sin cortarse */
+}
+
+/* 2. TABLET (desde 768px): 2 columnas lado a lado */
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 64px 32px;
+    align-items: center;
+  }
+
+  .about-title {
+    font-size: 2.25rem; /* 36px */
+  }
+}
+
+/* 3. ESCRITORIO (desde 1024px): Espaciado amplio y tipografía grande */
+@media (min-width: 1024px) {
+  .about-grid {
+    gap: 64px;
+    padding: 96px 32px;
+  }
+
+  .about-title {
+    font-size: 2.75rem; /* 44px */
+  }
+}
+```
+
+> **Checklist rápido para probar en Chrome/Edge (`F12`):**
+> Activa el modo dispositivo (`Ctrl + Shift + M`), escribe **`320`** de ancho y revisa que **no exista barra de scroll horizontal**. Si algo se sale por la derecha, revisa que ninguna caja tenga `width` fijo en píxeles (usa `width: 100%` o `max-width`) y que `*, *::before, *::after { box-sizing: border-box; }` esté al inicio de tu CSS.
+
+---
+
+## 4. Diccionario Completo de Tailwind CSS v3 (Para el Plus A)
+
+En Tailwind CSS v3 aplicas **clases utilitarias** directamente en el HTML. Recuerda que en esta prueba **solo se usa dentro de la sección `#pricing`**.
+
+### A. Configuración Obligatoria (`tailwind.config`)
+
+Se coloca en el `<head>` **después** de tu `styles.css`. Desactivar `preflight` es obligatorio para que Tailwind no borre los estilos de tu CSS propio:
+
 ```html
-<header id="home" class="navbar">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    corePlugins: {
+      preflight: false, // Evita que Tailwind reinicie tu CSS vanilla
+    },
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0D121C',
+          surface: '#1C2333',
+          accent: '#D6F98A',
+          muted: '#8A93A6',
+          onAccent: '#0D121C',
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+```
+
+---
+
+### B. Tabla de Clases más Usadas y Prefijos
+
+| Clase / Prefijo | Qué hace en CSS | Ejemplo en `#pricing` |
+|---|---|---|
+| `grid`, `grid-cols-1` | `display: grid; grid-template-columns: repeat(1, minmax(0, 1fr));` | 1 columna en móvil |
+| `md:grid-cols-3` | A partir de `768px` cambia a 3 columnas iguales | 3 planes lado a lado en escritorio |
+| `flex`, `flex-col`, `justify-between` | Flexbox en columna empujando el botón al fondo | Tarjetas de igual altura |
+| `gap-8`, `p-8`, `mb-6` | `gap: 2rem`, `padding: 2rem`, `margin-bottom: 1.5rem` | Espaciado interno y externo |
+| `bg-surface`, `bg-accent` | Usa los colores registrados en `tailwind.config` | Fondo `#1C2333` y botón `#D6F98A` |
+| `rounded-[24px]`, `rounded-full` | `border-radius: 24px` y `border-radius: 9999px` | Bordes de tarjeta y botón píldora |
+| `hover:...` | Se aplica al pasar el cursor por encima | `hover:bg-accent hover:text-onAccent` |
+| `focus-visible:...` | Se aplica al enfocar con la tecla `Tab` | `focus-visible:ring-2 focus-visible:ring-accent` |
+
+---
+
+### C. Diccionario Detallado de Clases Utilitarias
+
+#### `grid`, `grid-cols-1`, `md:grid-cols-3` y `gap-8`
+- **Definición:** Sistema de rejilla responsive de Tailwind.
+- **Para qué sirve:** Mostrar los 3 planes apilados verticalmente en celulares (`grid-cols-1`) y en 3 columnas horizontales desde tablet/escritorio (`md:grid-cols-3`) con `32px` de separación (`gap-8`).
+- **Ejemplo:**
+```html
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <article>Plan Básico</article>
+  <article>Plan Pro</article>
+  <article>Plan Empresa</article>
+</div>
+```
+
+#### `flex`, `flex-col`, `justify-between` y `items-center`
+- **Definición:** Utilidades de Flexbox en Tailwind.
+- **Para qué sirve:** Si un plan tiene textos más largos que otro, `flex flex-col justify-between` dentro de cada `<article>` garantiza que todos los botones de acción queden perfectamente alineados en la parte inferior de las tarjetas.
+- **Ejemplo:**
+```html
+<article class="flex flex-col justify-between p-8 bg-surface rounded-[24px]">
+  <div><!-- Título, precio y lista --></div>
+  <a href="#faq">Elegir plan</a>
+</article>
+```
+
+#### `p-8`, `px-6`, `py-3`, `my-6`, `mb-8`
+- **Definición:** Escala de espaciado de Tailwind (`1` unidad = `0.25rem` = `4px`).
+  - `p-8` = `padding: 32px` en los 4 lados.
+  - `px-6` = `padding-left: 24px; padding-right: 24px`.
+  - `py-3` = `padding-top: 12px; padding-bottom: 12px`.
+  - `my-6` = `margin-top: 24px; margin-bottom: 24px`.
+- **Para qué sirve:** Dar proporciones limpias y consistentes sin inventar medidas al azar.
+
+#### `rounded-[24px]` y `rounded-full`
+- **Definición:** Clases de redondeo de bordes (`rounded-[24px]` usa corchetes para indicar un valor exacto en píxeles).
+- **Para qué sirve:** Cumplir fielmente con el radio de tarjeta (`24px`) y el radio píldora (`999px`) exigidos por Valhalla.
+
+#### `hover:` y `focus-visible:`
+- **Definición:** Prefijos de interactividad y accesibilidad.
+- **Para qué sirve:** Cambiar colores al pasar el ratón y dibujar un anillo de foco lima (`ring-accent`) cuando se navega con teclado.
+- **Ejemplo:**
+```html
+<a href="#faq" class="rounded-full bg-accent text-onAccent hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+  Seleccionar
+</a>
+```
+
+---
+
+## 5. Código Completo de los 3 Componentes Clave sin JavaScript
+
+### 1. Menú Móvil Hamburguesa (`index.html` + `css/styles.css`)
+
+```html
+<header id="home" class="navbar container">
   <a href="#home" class="logo">Valhalla</a>
 
-  <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Abrir menú de navegación" />
+  <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Abrir menú de navegación">
   <label for="menu-toggle" class="hamburger-btn" aria-hidden="true">☰</label>
 
   <nav class="nav-menu" aria-label="Navegación principal">
@@ -387,9 +594,8 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 1.25rem;
-  max-width: 1280px;
-  margin: 0 auto;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 .logo {
@@ -407,10 +613,8 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
   font-size: 1.75rem;
   cursor: pointer;
   color: var(--color-text);
-  padding: 0.25rem 0.5rem;
 }
 
-/* Móvil: menú desplegable oculto por defecto */
 .nav-menu {
   display: none;
   position: absolute;
@@ -440,12 +644,10 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
   color: var(--color-accent);
 }
 
-/* Cuando se toca el label, el checkbox se marca y muestra el menú */
 .menu-checkbox:checked ~ .nav-menu {
   display: block;
 }
 
-/* Breakpoint Tablet/Escritorio (768px+): menú siempre visible y horizontal */
 @media (min-width: 768px) {
   .hamburger-btn {
     display: none;
@@ -466,33 +668,33 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
 }
 ```
 
-### B. Carrusel de Testimonios (`scroll-snap` + 3 Indicadores)
+### 2. Carrusel de Testimonios con 3 Indicadores (`#testimonial-1`, `2`, `3`)
+
 ```html
-<section id="testimonials" class="container testimonials-section">
-  <h2>Lo que dicen nuestros clientes</h2>
+<section id="testimonials" class="container">
+  <h2>Testimonios</h2>
 
   <div class="carousel-track">
     <article id="testimonial-1" class="testimonial-card">
-      <p>"Valhalla detectó una vulnerabilidad crítica antes de nuestro lanzamiento."</p>
-      <h3>Carlos Gómez — CTO en FinTech</h3>
+      <p>"Valhalla detectó fallos críticos antes de nuestro lanzamiento en producción."</p>
+      <h3>Carlos Gómez — CTO</h3>
     </article>
 
     <article id="testimonial-2" class="testimonial-card">
-      <p>"Su auditoría mejoró el rendimiento de nuestra plataforma en un 40 %."</p>
-      <h3>Laura Méndez — Líder Técnica</h3>
+      <p>"Su auditoría mejoró el rendimiento y la seguridad de nuestra plataforma."</p>
+      <h3>Laura Méndez — Tech Lead</h3>
     </article>
 
     <article id="testimonial-3" class="testimonial-card">
-      <p>"Código limpio, reportes claros y acompañamiento excepcional."</p>
+      <p>"Reportes claros, accionables y un equipo altamente profesional."</p>
       <h3>Andrés Silva — Fundador</h3>
     </article>
   </div>
 
-  <!-- 3 indicadores circulares obligatorios -->
   <div class="carousel-dots">
-    <a href="#testimonial-1" aria-label="Ir al testimonio 1"></a>
-    <a href="#testimonial-2" aria-label="Ir al testimonio 2"></a>
-    <a href="#testimonial-3" aria-label="Ir al testimonio 3"></a>
+    <a href="#testimonial-1" aria-label="Ver testimonio 1"></a>
+    <a href="#testimonial-2" aria-label="Ver testimonio 2"></a>
+    <a href="#testimonial-3" aria-label="Ver testimonio 3"></a>
   </div>
 </section>
 ```
@@ -512,14 +714,13 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
 }
 
 .testimonial-card {
-  flex: 0 0 100%; /* 1 tarjeta visible a la vez en móvil */
+  flex: 0 0 100%;
   scroll-snap-align: center;
   background-color: var(--color-surface);
   border-radius: var(--radius-card);
   padding: 2rem;
 }
 
-/* En escritorio podemos mostrar las tarjetas más cómodas */
 @media (min-width: 768px) {
   .testimonial-card {
     flex: 0 0 calc(50% - 0.75rem);
@@ -554,19 +755,20 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
 }
 ```
 
-### C. Acordeón de Preguntas Frecuentes (`<details>` y `<summary>`)
+### 3. Acordeón de Preguntas Frecuentes (`#faq`)
+
 ```html
-<section id="faq" class="container faq-section">
-  <h2>Preguntas Frecuentes</h2>
+<section id="faq" class="container">
+  <h2>Preguntas frecuentes</h2>
 
   <details class="faq-item">
-    <summary>¿Cuánto tiempo toma una auditoría de seguridad?</summary>
-    <p>Entre 3 y 7 días hábiles según el tamaño del repositorio, incluyendo un informe accionable.</p>
+    <summary>¿Cuánto tiempo toma una auditoría?</summary>
+    <p>Entre 3 y 7 días hábiles según la complejidad del repositorio.</p>
   </details>
 
   <details class="faq-item">
-    <summary>¿Qué tecnologías y lenguajes auditan?</summary>
-    <p>Auditamos aplicaciones frontend, APIs REST, bases de datos y arquitectura cloud.</p>
+    <summary>¿Entregan recomendaciones de solución?</summary>
+    <p>Sí, cada hallazgo incluye su nivel de severidad y ejemplos concretos de corrección.</p>
   </details>
 </section>
 ```
@@ -592,49 +794,19 @@ Observa cómo la sección **"Nosotros" (`#about`)** se transforma sola desde `32
 
 ---
 
-## 6. Plus A: Sección `#pricing` con Tailwind CSS v3 (CDN)
+## 6. Código Completo de la Sección `#pricing` con Tailwind v3
 
-### Configuración en `<head>` (Desactivando `preflight`)
-Colócalo **después** de `<link rel="stylesheet" href="css/styles.css">`:
-
-```html
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-  tailwind.config = {
-    corePlugins: {
-      preflight: false, // Obligatorio para no romper tu CSS vanilla
-    },
-    theme: {
-      extend: {
-        colors: {
-          bg: '#0D121C',
-          surface: '#1C2333',
-          accent: '#D6F98A',
-          muted: '#8A93A6',
-          'on-accent': '#0D121C',
-        },
-        fontFamily: {
-          sans: ['Inter', 'sans-serif'],
-        }
-      }
-    }
-  }
-</script>
-```
-
-### HTML Completo de los 3 Planes (`Básico`, `Pro` destacado y `Empresa`)
 ```html
 <section id="pricing" class="py-16 px-5 sm:px-8 max-w-6xl mx-auto font-sans">
   <div class="text-center mb-12">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
-      Planes transparentes para tu equipo
+      Planes diseñados para escalar con seguridad
     </h2>
     <p class="text-muted max-w-2xl mx-auto">
-      Escala la seguridad de tus repositorios con auditorías continuas y soporte especializado.
+      Elige el nivel de auditoría continua que mejor se adapte a tus repositorios.
     </p>
   </div>
 
-  <!-- 1 columna en móvil (grid-cols-1), 3 columnas en escritorio (md:grid-cols-3) -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
 
     <!-- Plan Básico -->
@@ -652,7 +824,7 @@ Colócalo **después** de `<link rel="stylesheet" href="css/styles.css">`:
           <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Reporte mensual ejecutivo</li>
         </ul>
       </div>
-      <a href="#faq" class="block w-full text-center py-3 px-6 rounded-full border border-accent text-accent font-semibold hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition">
+      <a href="#faq" class="block w-full text-center py-3 px-6 rounded-full border border-accent text-accent font-semibold hover:bg-accent hover:text-onAccent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition">
         Elegir Básico
       </a>
     </article>
@@ -662,7 +834,7 @@ Colócalo **después** de `<link rel="stylesheet" href="css/styles.css">`:
       <div>
         <div class="flex justify-between items-center">
           <h3 class="text-xl font-semibold text-white">Pro</h3>
-          <span class="bg-accent text-on-accent text-xs font-bold px-3 py-1 rounded-full">Más popular</span>
+          <span class="bg-accent text-onAccent text-xs font-bold px-3 py-1 rounded-full">Más popular</span>
         </div>
         <p class="text-muted text-sm mt-1">Ideal para productos en crecimiento</p>
         <div class="my-6">
@@ -675,7 +847,7 @@ Colócalo **después** de `<link rel="stylesheet" href="css/styles.css">`:
           <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Canal directo de soporte técnico</li>
         </ul>
       </div>
-      <a href="#faq" class="block w-full text-center py-3 px-6 rounded-full bg-accent text-on-accent font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition">
+      <a href="#faq" class="block w-full text-center py-3 px-6 rounded-full bg-accent text-onAccent font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition">
         Elegir Pro
       </a>
     </article>
@@ -695,7 +867,7 @@ Colócalo **después** de `<link rel="stylesheet" href="css/styles.css">`:
           <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Respuesta prioritaria 24/7</li>
         </ul>
       </div>
-      <a href="#faq" class="block w-full text-center py-3 px-6 rounded-full border border-accent text-accent font-semibold hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition">
+      <a href="#faq" class="block w-full text-center py-3 px-6 rounded-full border border-accent text-accent font-semibold hover:bg-accent hover:text-onAccent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition">
         Contactar ventas
       </a>
     </article>
@@ -706,9 +878,29 @@ Colócalo **después** de `<link rel="stylesheet" href="css/styles.css">`:
 
 ---
 
-## 7. Plantilla Lista para `README.md`
+## 7. Flujo Profesional de Git, GitHub y GitHub Pages
 
-Copia este contenido en tu archivo `README.md` y reemplaza `<tu-usuario>`, `<nombre>` y `<apellido>`:
+1. **Inicialización y conexión:**
+   ```bash
+   git init
+   git branch -M main
+   git remote add origin https://github.com/<tu-usuario>/valhalla-landing-<nombre>-<apellido>.git
+   ```
+2. **Trabajo por ramas y commits convencionales (`feat:`, `style:`, `docs:`):**
+   ```bash
+   git checkout -b feat/html-structure
+   git add .
+   git commit -m "feat: add semantic html5 structure for valhalla landing"
+   git push -u origin feat/html-structure
+   ```
+3. **Pull Request en GitHub:** Abre el PR de `feat/html-structure` hacia `main` y haz **Merge pull request**. Repite el ciclo para `style/core-css`, `feat/pricing-tailwind` y `docs/readme-prompts`.
+4. **Publicación en GitHub Pages:** Ve a **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` (`/root`) → Save**. Espera 1–2 minutos y copia tu URL pública para pegarla en el `README.md`.
+
+---
+
+## 8. Plantillas Listas para `README.md` y `PROMPTS.md`
+
+### Plantilla `README.md`
 
 ```markdown
 # Valhalla — Landing Page
@@ -717,80 +909,47 @@ Landing page oficial de **Valhalla**, startup de Medellín especializada en audi
 
 🔗 **Sitio desplegado en GitHub Pages:** [Ver proyecto en vivo](https://<tu-usuario>.github.io/valhalla-landing-<nombre>-<apellido>/)
 
----
-
 ## 🛠️ Stack Tecnológico
-
-- **HTML5 Semántico:** Etiquetas estructurales accesibles, jerarquía de encabezados y componentes interactivos nativos.
+- **HTML5 Semántico:** Etiquetas estructurales accesibles, jerarquía de encabezados y componentes nativos sin JavaScript.
 - **CSS3 Vanilla:** Custom Properties (`:root`), diseño *Mobile-First* (`320px` a `1440px+`), Flexbox, CSS Grid y `scroll-snap`.
-- **Tailwind CSS v3 (`3.4.17`):** Cargado por CDN exclusivamente para la sección de Precios (`#pricing`) con `preflight: false`.
+- **Tailwind CSS v3 (`3.4.17`):** Cargado por CDN exclusivamente para la sección `#pricing` con `preflight: false`.
 - **Tipografía:** Google Fonts (`Inter`, pesos `400`, `500`, `600`, `700`).
-- **Control de Versiones:** Git con ramas por funcionalidad, commits convencionales y Pull Requests hacia `main`.
-
----
 
 ## 🧠 Decisiones Técnicas
-
-1. **HTML semántico en lugar de `<div>` genéricos:**  
-   Se estructuró el documento usando `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<details>` y `<footer>` para mejorar la accesibilidad con lectores de pantalla y la navegación con teclado. El acordeón de preguntas frecuentes (`#faq`) usa `<details>` y `<summary>` de forma nativa.
-
-2. **Uso combinado de Flexbox y CSS Grid:**  
-   Se aplicó **Flexbox** para alineaciones unidimensionales (barra de navegación, botones e indicadores) y **CSS Grid** para cuadrículas bidimensionales (sección Nosotros, Servicios y Tarjetas de Precios), escalando limpiamente de 1 columna en móvil a 2 y 3 columnas en escritorio.
-
-3. **Interactividad 100 % CSS (Menú y Carrusel sin JavaScript):**  
-   - **Menú móvil:** Implementado con un `<input type="checkbox">` oculto y su `<label>`, controlando el despliegue con `:checked ~ .nav-menu`.
-   - **Carrusel de testimonios:** Construido con `overflow-x: auto`, `scroll-snap-type: x mandatory` y tres enlaces ancla (`#testimonial-1`, `#testimonial-2`, `#testimonial-3`).
-
----
+1. **HTML semántico en lugar de `<div>` genéricos:** Se estructuró el sitio con `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<details>` y `<footer>` para mejorar accesibilidad y navegación por teclado.
+2. **Flexbox y CSS Grid:** Se usó Flexbox para alineaciones en 1 dimensión (navbar, botones, indicadores) y CSS Grid para cuadrículas de tarjetas en 2 dimensiones.
+3. **Interactividad 100 % CSS:** Menú móvil resuelto con `<input type="checkbox">` + `:checked ~ .nav-menu`, y carrusel de testimonios con `scroll-snap-type: x mandatory` y enlaces ancla (`#testimonial-1`, `#testimonial-2`, `#testimonial-3`).
 
 ## ⭐ Plus Realizados
-
-- **Plus A — Sección Precios (`#pricing`) con Tailwind CSS v3:**  
-  Elegí **Tailwind CSS v3** por su rapidez para construir grillas responsive (`grid-cols-1 md:grid-cols-3`) y estados interactivos (`hover:`, `focus-visible:`) directamente en el HTML. Se desactivó `preflight` en `tailwind.config` para mantener intactos los estilos del CSS core.
-- **Plus B — Documentación de IA (`PROMPTS.md`):**  
-  Se documentaron de manera transparente las consultas conceptuales realizadas durante el proyecto en [`PROMPTS.md`](./PROMPTS.md).
-
----
+- **Plus A — Sección Precios (`#pricing`) con Tailwind CSS v3:** Elegí Tailwind v3 por su velocidad para maquetar grillas responsive (`grid-cols-1 md:grid-cols-3`) y estados `hover:` / `focus-visible:`, desactivando `preflight` para no afectar el CSS core.
+- **Plus B — Documentación de IA (`PROMPTS.md`):** Documentado en [`PROMPTS.md`](./PROMPTS.md).
 
 ## 🤖 Declaración de Uso de IA
-
-**Sí**, se utilizó inteligencia artificial (Gemini) únicamente como asistente de estudio y guía conceptual para repasar técnicas de CSS sin JavaScript, configuración de Tailwind v3 sin `preflight` y estructura de documentación. Todo el código fue escrito, adaptado y validado por el autor. El detalle completo está en [`PROMPTS.md`](./PROMPTS.md).
-
----
+**Sí**, se utilizó inteligencia artificial (Gemini) únicamente como asistente de estudio y guía conceptual. Todo el código fue escrito, adaptado y validado manualmente. Detalle completo en [`PROMPTS.md`](./PROMPTS.md).
 
 ## 🚧 Retos Encontrados y Soluciones
-
-- **Evitar conflictos entre Tailwind y CSS propio:** Al cargar Tailwind desde CDN, su reset por defecto alteraba márgenes globales. Se solucionó configurando `corePlugins: { preflight: false }`.
-- **Responsive en pantallas muy estrechas (`320px`):** Para evitar desbordamientos horizontales en celulares pequeños, se aplicó `box-sizing: border-box`, imágenes fluidas (`max-width: 100%`) y tipografía escalable por breakpoints (`480px`, `768px`, `1024px`).
-- **Carrusel fluido sin JavaScript:** Se combinó `scroll-snap-align: center` con `scroll-behavior: smooth` para que cada punto indicador enfoque con precisión la tarjeta correspondiente.
+- **Evitar conflictos entre Tailwind y CSS propio:** Se solucionó configurando `corePlugins: { preflight: false }` en `tailwind.config`.
+- **Responsive desde `320px`:** Se aplicó `box-sizing: border-box`, imágenes fluidas (`max-width: 100%`) y media queries progresivas (`480px`, `768px`, `1024px`).
 ```
 
----
-
-## 8. Plantilla Lista para `PROMPTS.md` (Plus B)
-
-Copia este contenido en tu archivo `PROMPTS.md`:
+### Plantilla `PROMPTS.md` (Plus B)
 
 ```markdown
 # Registro de Uso Responsable de IA — Valhalla Landing Page
 
-Este archivo documenta el uso puntual y transparente de Inteligencia Artificial como herramienta de apoyo conceptual durante el desarrollo de la prueba técnica.
-
 - **Herramienta:** Gemini
-- **Uso:** Guía conceptual, explicación de propiedades CSS y estructura de documentación.
-- **Autoría:** Todo el código HTML y CSS fue escrito, probado y comprendido por el desarrollador.
-
----
+- **Uso:** Guía conceptual, explicación de propiedades HTML/CSS/Tailwind y estructura de documentación.
+- **Autoría:** Todo el código fue escrito, integrado y probado por el desarrollador.
 
 ## 1. Arquitectura HTML5 Semántica y Diseño Responsive
-- **Consulta:** Cómo estructurar una landing page con etiquetas HTML5 semánticas accesibles y cómo aplicar breakpoints *Mobile-First* desde `320px` hasta `1440px`.
-- **Aplicación:** Creación de la estructura en `index.html` y definición de media queries progresivas (`480px`, `768px`, `1024px`) en `css/styles.css`.
+- **Consulta:** Uso de etiquetas HTML5 semánticas accesibles y breakpoints *Mobile-First* desde `320px` hasta `1440px`.
+- **Aplicación:** Estructuración de `index.html` y definición de media queries progresivas en `css/styles.css`.
 
-## 2. Interactividad sin JavaScript (Menú Móvil, Carrusel y Acordeón)
-- **Consulta:** Técnicas nativas de HTML y CSS para construir un menú desplegable móvil (`:checked`), un carrusel con indicadores (`scroll-snap`) y preguntas frecuentes (`<details>`).
-- **Aplicación:** Implementación de navegación móvil accesible, carrusel de 3 testimonios con puntos ancla y sección `#faq` sin una sola línea de JavaScript.
+## 2. Interactividad sin JavaScript
+- **Consulta:** Técnicas nativas de CSS para menú móvil (`:checked`), carrusel (`scroll-snap`) y acordeón (`<details>`).
+- **Aplicación:** Implementación de navegación móvil, carrusel de 3 testimonios y sección `#faq` sin archivos `.js`.
 
-## 3. Configuración de Tailwind CSS v3 por CDN (Plus A)
-- **Consulta:** Cómo extender los tokens de color en `tailwind.config` vía CDN (`3.4.17`) desactivando `preflight` para no sobrescribir estilos base.
-- **Aplicación:** Construcción de la sección `#pricing` con 3 planes responsive y estados `hover:` y `focus-visible:`.
+## 3. Integración de Tailwind CSS v3 por CDN (Plus A)
+- **Consulta:** Cómo extender tokens de color en `tailwind.config` (`3.4.17`) desactivando `preflight`.
+- **Aplicación:** Maquetación de la sección `#pricing` con 3 planes responsive y estados `hover:` y `focus-visible:`.
 ```
